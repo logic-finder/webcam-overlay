@@ -6,8 +6,10 @@ const Electron = require('electron');
 const Node = {
     path: require('node:path'),
     fs: require('node:fs'),
-    child_process: require('node:child_process')
+    child_process: require('node:child_process'),
+    http: require('node:http')
 }
+const Config = require('../config.json');
 
 // Declarations
 const HOOK_INSTALLED			= 2;
@@ -126,7 +128,7 @@ function initHookingProcess(window) {
                     const signalData = data.substring(pointer, pointer += 64);
                     let x = Number('0b' + signalData.substring(0, 32));
                     let y = Number('0b' + signalData.substring(32, 64));
-                    
+
                     if (Math.clz32(x) === 0) x = 0;
                     if (Math.clz32(y) === 0) y = 0;
 
@@ -144,7 +146,7 @@ function initHookingProcess(window) {
                 case CURRENT_WINDOW_TITLE: {
                     const titleLength = -1 + Number('0b' + data.substring(pointer, pointer += 32));
                     const windowTitle = data.substring(pointer, pointer += titleLength);
-                    
+
                     window.webContents.send('signal::windowTitle', windowTitle);
                     break;
                 }

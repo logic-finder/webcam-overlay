@@ -78,7 +78,9 @@ LRESULT CALLBACK keyboardHookProcedure(
 		case VK_F3:
 		case VK_F4:
 		case VK_F5:
-		case VK_F6: {
+		case VK_F6:
+		case VK_F7:
+		case VK_F8: {
 			// 8 + 8 = 16
 			std::bitset<8> signalType(KEYBOARD_DOWN_HAPPEN);
 			std::bitset<8> keyCode(virtualKeyCode);

@@ -8,7 +8,7 @@
 function shortcutInit() {
     return new Promise((resolve) => {
         window.electronAPI.onKeycode(_keycodeHandler);
-        
+
         resolve();
     });
 }
@@ -48,7 +48,7 @@ function _keycodeHandler(event, keycode) {
             }
             break;
         }
-        
+
         case 0x75: { // F6
             if (currentMode === 2) {
                 $webcam.restoreDefaultSetting();
@@ -59,5 +59,13 @@ function _keycodeHandler(event, keycode) {
             }
             break;
         }
+
+        case 0x76: // F7
+            mdConnectTo();
+            break;
+
+        case 0x77: // F8
+            mdOpenServer();
+            break;
     }
 }
