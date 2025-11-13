@@ -1,6 +1,8 @@
-﻿#include <iostream>
-#include <bitset>
+﻿#define UNICODE
+
 #include <Windows.h>
+#include <iostream>
+#include <bitset>
 #include "hookDll.h"
 
 #pragma comment(lib, "user32.lib")

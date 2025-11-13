@@ -1,7 +1,7 @@
-﻿#include <iostream>
-#include <bitset>
-#include <Windows.h>
+﻿#include <Windows.h>
 #include <strsafe.h>
+#include <iostream>
+#include <bitset>
 #include "hookDll.h"
 
 LRESULT CALLBACK mouseHookProcedure(
@@ -9,7 +9,7 @@ LRESULT CALLBACK mouseHookProcedure(
 	_In_ WPARAM mouseEventType,
 	_In_ LPARAM _mouseDataPointer
 ) {
-	MOUSEHOOKSTRUCT* mouseDataPointer = (MOUSEHOOKSTRUCT*) _mouseDataPointer;
+	MOUSEHOOKSTRUCT *mouseDataPointer = (MOUSEHOOKSTRUCT *) _mouseDataPointer;
 	HWND foregroundWindowHandle = GetForegroundWindow();
 
 	if (behaviorCode != 0) goto hookEnd;
@@ -18,12 +18,11 @@ LRESULT CALLBACK mouseHookProcedure(
 		case WM_LBUTTONDOWN: {
 			// 8 + 32 + 32 = 72
 			std::bitset<8> signalType(MOUSE_CLICK_HAPPEN);
-			std::bitset<32> mouseX(mouseDataPointer -> pt.x);
-			std::bitset<32> mouseY(mouseDataPointer -> pt.y);
+			std::bitset<32> mouseX(mouseDataPointer->pt.x);
+			std::bitset<32> mouseY(mouseDataPointer->pt.y);
 			std::cout << signalType << mouseX << mouseY << std::flush;
 			goto sendWindowTitle;
 		}
-
 		case WM_MOUSEMOVE: {
 			// 8 + 32 + 32 = 72
 			std::bitset<8> signalType(MOUSE_MOVE_HAPPEN);
@@ -34,14 +33,14 @@ LRESULT CALLBACK mouseHookProcedure(
 		}
 
 		default:
-		goto hookEnd;
+			goto hookEnd;
 	}
 
 	sendWindowTitle:
 	if (foregroundWindowHandle) {
 		// +1 for null terminated character.
 		const int windowTitleLength = 1 + GetWindowTextLengthW(foregroundWindowHandle);
-		WCHAR* windowTitle = (WCHAR*) malloc(windowTitleLength * sizeof(int));
+		WCHAR *windowTitle = (WCHAR *) malloc(windowTitleLength * sizeof (int));
 
 		// 8 + 32 + titleLength
 		GetWindowTextW(foregroundWindowHandle, windowTitle, windowTitleLength);
@@ -65,7 +64,7 @@ LRESULT CALLBACK keyboardHookProcedure(
 	_In_ WPARAM keyboardEventType,
 	_In_ LPARAM _keyboardDataPointer
 ) {
-	KBDLLHOOKSTRUCT* keyboardDataPointer	= (KBDLLHOOKSTRUCT*) _keyboardDataPointer;
+	KBDLLHOOKSTRUCT *keyboardDataPointer	= (KBDLLHOOKSTRUCT *) _keyboardDataPointer;
 	DWORD virtualKeyCode					= keyboardDataPointer -> vkCode;
 
 	if (behaviorCode != 0)					goto hookEnd;
@@ -110,7 +109,7 @@ __declspec(dllexport) void __stdcall installHooks() {
 	std::locale::global(std::locale("ko_KR.utf8"));
 	std::wcout.imbue(std::locale());
 
-	// Get dll handle and install hooks
+	// Get the dll handle and install hooks
 	HINSTANCE dllHandle;
 
 	GetModuleHandleExW(
@@ -129,6 +128,5 @@ __declspec(dllexport) void __stdcall installHooks() {
 __declspec(dllexport) int __stdcall removeHooks() {
 	UnhookWindowsHookEx(mouseHooker.id);
 	UnhookWindowsHookEx(keyboardHooker.id);
-
 	return 0;
 }
