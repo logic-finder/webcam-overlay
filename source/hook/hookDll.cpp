@@ -115,7 +115,7 @@ __declspec(dllexport) void __stdcall installHooks() {
 
 	GetModuleHandleExW(
 		GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-		L"dllTest.dll", &dllHandle);
+		L"hookDll.dll", &dllHandle);
 	installGlobalHook(mouseHooker, WH_MOUSE_LL, mouseHookProcedure, dllHandle);
 	installGlobalHook(keyboardHooker, WH_KEYBOARD_LL, keyboardHookProcedure, dllHandle);
 
